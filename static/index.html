@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧠 Health & Mental Wellbeing Research Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #06050b;
+            --bg-grid: #0d0c15;
+            --card-bg: rgba(18, 16, 32, 0.65);
+            --card-border: rgba(255, 255, 255, 0.07);
+            --glow-purple: rgba(139, 92, 246, 0.15);
+            --glow-green: rgba(16, 185, 129, 0.15);
+            
+            --color-primary: #7c3aed;
+            --color-primary-light: #a78bfa;
+            --color-green: #10b981;
+            --color-amber: #f59e0b;
+            --color-red: #ef4444;
+            --color-gray: #6b7280;
+            
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(124, 58, 237, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 40%),
+                linear-gradient(rgba(255, 255, 255, 0.007) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.007) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+        }
+
+        header {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 1.5rem;
+            text-align: center;
+        }
+
+        .logo-wrap {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.2) 0%, rgba(16, 185, 129, 0.2) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            padding: 0.6rem 1.5rem;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-wrap span {
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #a78bfa 0%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(180deg, #ffffff 0%, #d1d5db 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.5;
+            font-weight: 300;
+        }
+
+        main {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 1.5rem 4rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            flex-grow: 1;
+        }
+
+        /* Glassmorphic Panel Base */
+        .glass-panel {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.15) 0%, transparent 100%);
+        }
+
+        /* Search Section */
+        .search-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            position: relative;
+        }
+
+        .search-box input {
+            flex-grow: 1;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 1.1rem 1.5rem;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 15px var(--glow-purple), inset 0 2px 4px rgba(0, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .search-box button {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #6d28d9 100%);
+            border: none;
+            border-radius: 14px;
+            color: white;
+            padding: 0 2.2rem;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .search-box button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.5);
+            background: linear-gradient(135deg, #8b5cf6 0%, var(--color-primary) 100%);
+        }
+
+        .search-box button:active {
+            transform: translateY(0);
+        }
+
+        .suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .suggestions span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .suggestion-chip {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 30px;
+            padding: 0.4rem 1rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .suggestion-chip:hover {
+            background: rgba(124, 58, 237, 0.1);
+            border-color: rgba(124, 58, 237, 0.3);
+            color: var(--color-primary-light);
+            transform: translateY(-1px);
+        }
+
+        /* Agent Track Progress */
+        .progress-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.25rem;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 900px) {
+            .progress-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+
+        .agent-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 16px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .agent-card.active {
+            border-color: rgba(124, 58, 237, 0.4);
+            background: rgba(124, 58, 237, 0.03);
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.05);
+            animation: pulse-border 2s infinite ease-in-out;
+        }
+
+        .agent-card.completed {
+            border-color: rgba(16, 185, 129, 0.4);
+            background: rgba(16, 185, 129, 0.02);
+        }
+
+        .agent-card.rejected {
+            border-color: rgba(239, 68, 68, 0.4);
+            background: rgba(239, 68, 68, 0.02);
+        }
+
+        @keyframes pulse-border {
+            0%, 100% { border-color: rgba(124, 58, 237, 0.3); }
+            50% { border-color: rgba(124, 58, 237, 0.7); }
+        }
+
+        .agent-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .agent-icon-circle {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .active .agent-icon-circle {
+            background: rgba(124, 58, 237, 0.2);
+            border-color: var(--color-primary-light);
+            color: var(--color-primary-light);
+            box-shadow: 0 0 10px rgba(124, 58, 237, 0.2);
+        }
+
+        .completed .agent-icon-circle {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: var(--color-green);
+            color: var(--color-green);
+        }
+
+        .rejected .agent-icon-circle {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: var(--color-red);
+            color: var(--color-red);
+        }
+
+        .agent-status-badge {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: var(--text-muted);
+        }
+
+        .active .agent-status-badge {
+            color: var(--color-primary-light);
+            animation: text-pulse 1.5s infinite;
+        }
+
+        .completed .agent-status-badge {
+            color: var(--color-green);
+        }
+
+        .rejected .agent-status-badge {
+            color: var(--color-red);
+        }
+
+        @keyframes text-pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        .agent-info h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            color: var(--text-primary);
+        }
+
+        .agent-info p {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            line-height: 1.3;
+        }
+
+        /* Live Terminal Box */
+        .terminal-panel {
+            background: #020104;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 1.25rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: #d1d5db;
+            max-height: 180px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.8);
+            scroll-behavior: smooth;
+        }
+
+        .terminal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 0.4rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .terminal-dots {
+            display: flex;
+            gap: 0.35rem;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .dot-red { background: #ef4444; }
+        .dot-yellow { background: #f59e0b; }
+        .dot-green { background: #10b981; }
+
+        .log-row {
+            display: flex;
+            gap: 0.75rem;
+            line-height: 1.4;
+            animation: fade-in-up 0.3s ease;
+        }
+
+        .log-time {
+            color: var(--text-muted);
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .log-msg {
+            word-break: break-all;
+        }
+
+        /* Report Renders */
+        .report-panel {
+            display: none;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .report-panel.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .report-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .report-actions h2 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            background: linear-gradient(90deg, #ffffff, #9ca3af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-action-group {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            color: var(--text-primary);
+            padding: 0.5rem 1.1rem;
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-primary-action {
+            background: var(--color-green);
+            border: none;
+            border-radius: 10px;
+            color: black;
+            padding: 0.5rem 1.1rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-primary-action:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .report-content {
+            line-height: 1.6;
+            color: #d1d5db;
+        }
+
+        /* Dynamic Markdown CSS styles */
+        .report-content h1 {
+            font-size: 2.2rem;
+            margin-bottom: 1.25rem;
+            font-weight: 700;
+            color: white;
+            line-height: 1.2;
+        }
+
+        .report-content h2 {
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            color: white;
+        }
+
+        .report-content h3 {
+            font-size: 1.15rem;
+            margin: 1.5rem 0 0.5rem;
+            color: #f3f4f6;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .report-content p {
+            margin-bottom: 1.2rem;
+            color: #d1d5db;
+            font-weight: 300;
+            font-size: 1.02rem;
+        }
+
+        .report-content ul {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+
+        .report-content li {
+            margin-bottom: 0.5rem;
+            font-weight: 300;
+        }
+
+        .report-content blockquote {
+            background: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--color-primary-light);
+            padding: 0.75rem 1.25rem;
+            margin: 1.5rem 0;
+            border-radius: 0 12px 12px 0;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        /* Custom treatment cards */
+        .treatment-card-render {
+            background: rgba(255, 255, 255, 0.015);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 14px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .treatment-evidence-badge {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.2rem 0.6rem;
+            border-radius: 30px;
+            margin-bottom: 0.6rem;
+            border: 1px solid transparent;
+        }
+
+        .badge-strong {
+            background: rgba(16, 185, 129, 0.08);
+            border-color: rgba(16, 185, 129, 0.2);
+            color: var(--color-green);
+        }
+
+        .badge-moderate {
+            background: rgba(245, 158, 11, 0.08);
+            border-color: rgba(245, 158, 11, 0.2);
+            color: var(--color-amber);
+        }
+
+        .badge-emerging {
+            background: rgba(239, 68, 68, 0.08);
+            border-color: rgba(239, 68, 68, 0.2);
+            color: var(--color-red);
+        }
+
+        /* Checklists */
+        .checklist-wrap {
+            background: rgba(255, 255, 255, 0.015);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 16px;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: background 0.2s ease;
+        }
+
+        .checklist-item:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .checklist-item input {
+            margin-top: 0.25rem;
+            accent-color: var(--color-primary);
+            cursor: pointer;
+            width: 17px;
+            height: 17px;
+        }
+
+        .checklist-text {
+            font-size: 0.98rem;
+            color: #d1d5db;
+            line-height: 1.4;
+            font-weight: 300;
+        }
+
+        .checklist-item input:checked + .checklist-text {
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        /* Safety Warning Board */
+        .safety-warning-render {
+            background: rgba(239, 68, 68, 0.06);
+            border: 1px solid rgba(239, 68, 68, 0.15);
+            border-radius: 14px;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .safety-warning-render h4 {
+            color: var(--color-red);
+            font-size: 1.05rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .safety-warning-render ul {
+            margin: 0 !important;
+            padding-left: 1.25rem !important;
+        }
+
+        .safety-warning-render li {
+            color: #fda4af;
+            font-size: 0.95rem;
+            margin: 0 !important;
+            font-weight: 400;
+        }
+
+        /* Calming & Grounding Panel styles */
+        .calming-panel-render {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.06) 0%, rgba(6, 78, 59, 0.08) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 14px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            line-height: 1.6;
+            color: #a7f3d0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calming-panel-render::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.6) 0%, rgba(52, 211, 153, 0.3) 50%, transparent 100%);
+        }
+
+        .calming-panel-render h4 {
+            color: var(--color-green);
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .calming-panel-render p {
+            color: #a7f3d0 !important;
+            font-size: 0.95rem !important;
+            margin-bottom: 0.5rem !important;
+            font-weight: 300 !important;
+        }
+
+        .calming-panel-render ol {
+            padding-left: 1.25rem;
+            margin: 0.5rem 0;
+        }
+
+        .calming-panel-render li {
+            color: #d1fae5;
+            font-size: 0.95rem;
+            margin-bottom: 0.4rem;
+            font-weight: 300;
+            line-height: 1.5;
+        }
+
+        .calming-panel-render li::marker {
+            color: var(--color-green);
+            font-weight: 600;
+        }
+
+        .calming-crisis-bar {
+            margin-top: 0.5rem;
+            padding: 0.6rem 1rem;
+            background: rgba(16, 185, 129, 0.08);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: #6ee7b7;
+            font-style: italic;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: auto;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        footer a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        footer a:hover {
+            color: var(--color-primary-light);
+        }
+
+        /* Keyframe animations */
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-wrap">
+            <span>LangGraph Agent Network</span>
+        </div>
+        <h1>Health & Mental Wellbeing Research Agent</h1>
+        <p>An empathetic clinical intelligence system that gathers evidence-based medical and psychological research, validates therapy safety, and offers immediate grounding support.</p>
+    </header>
+
+    <main>
+        <!-- Search Section -->
+        <section class="glass-panel search-container">
+            <div class="search-box">
+                <input type="text" id="queryInput" placeholder="Enter wellness concerns, symptoms, or feelings (e.g. feeling anxious and overwhelmed)..." autocomplete="off">
+                <button id="searchBtn">
+                    <span id="btnIcon">🧠</span>
+                    <span id="btnText">Analyze</span>
+                </button>
+            </div>
+            <div class="suggestions">
+                <span>Try asking:</span>
+                <div class="suggestion-chip" onclick="applySuggestion('Past 2 days i am feeling so irritated and disturbed, getting so angry and repulsive.')">Stress & Anger Support</div>
+                <div class="suggestion-chip" onclick="applySuggestion('Feelings of intense anxiety, panic attacks, and fear of public spaces')">Anxiety & Panic Support</div>
+                <div class="suggestion-chip" onclick="applySuggestion('Non-pharmacological treatment options for chronic lower back pain')">Chronic Back Pain</div>
+            </div>
+        </section>
+
+        <!-- Progress Tracker Section -->
+        <section class="glass-panel" id="progressPanel" style="display: none;">
+            <div style="margin-bottom: 1.25rem;">
+                <h2 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 0.2rem;">Live Processing Engine</h2>
+                <p style="font-size: 0.85rem; color: var(--text-secondary);">Real-time node transitions within the Searcher-Analyst-Critic graph state machine.</p>
+            </div>
+            
+            <div class="progress-grid">
+                <!-- Node 1 -->
+                <div class="agent-card" id="card-intake">
+                    <div class="agent-header">
+                        <div class="agent-icon-circle">📝</div>
+                        <span class="agent-status-badge" id="badge-intake">Pending</span>
+                    </div>
+                    <div class="agent-info">
+                        <h3>Intake & Distress Triage</h3>
+                        <p>Assessing mental health distress & extracting keywords.</p>
+                    </div>
+                </div>
+
+                <!-- Node 2 -->
+                <div class="agent-card" id="card-searcher">
+                    <div class="agent-header">
+                        <div class="agent-icon-circle">🔍</div>
+                        <span class="agent-status-badge" id="badge-searcher">Pending</span>
+                    </div>
+                    <div class="agent-info">
+                        <h3>Wellness Lit Searcher</h3>
+                        <p>Searching PubMed abstracts & mental health guidelines.</p>
+                    </div>
+                </div>
+
+                <!-- Node 3 -->
+                <div class="agent-card" id="card-analyst">
+                    <div class="agent-header">
+                        <div class="agent-icon-circle">📊</div>
+                        <span class="agent-status-badge" id="badge-analyst">Pending</span>
+                    </div>
+                    <div class="agent-info">
+                        <h3>Evidence & Therapy Analyst</h3>
+                        <p>Evaluating clinical studies, therapies & lifestyle factors.</p>
+                    </div>
+                </div>
+
+                <!-- Node 4 -->
+                <div class="agent-card" id="card-critic">
+                    <div class="agent-header">
+                        <div class="agent-icon-circle">🛡️</div>
+                        <span class="agent-status-badge" id="badge-critic">Pending</span>
+                    </div>
+                    <div class="agent-info">
+                        <h3>Safety & Tone Critic</h3>
+                        <p>Auditing safety, diagnostic labels & empathetic tone.</p>
+                    </div>
+                </div>
+
+                <!-- Node 5 -->
+                <div class="agent-card" id="card-writer">
+                    <div class="agent-header">
+                        <div class="agent-icon-circle">🖋️</div>
+                        <span class="agent-status-badge" id="badge-writer">Pending</span>
+                    </div>
+                    <div class="agent-info">
+                        <h3>Wellbeing Report Compiler</h3>
+                        <p>Formatting the final guide with calming exercises.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Terminal Logger -->
+            <div style="margin-top: 1.5rem;">
+                <div class="terminal-header">
+                    <div class="terminal-dots">
+                        <div class="dot dot-red"></div>
+                        <div class="dot dot-yellow"></div>
+                        <div class="dot dot-green"></div>
+                    </div>
+                    <span>Console Log Feed</span>
+                </div>
+                <div class="terminal-panel" id="consoleLogs">
+                    <div class="log-row">
+                        <span class="log-time">[00:00:00]</span>
+                        <span class="log-msg" style="color: var(--text-muted);">Await search request...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Report Section -->
+        <section class="glass-panel report-panel" id="reportPanel">
+            <div class="report-actions">
+                <h2 id="reportTitle">Wellbeing & Health Report</h2>
+                <div class="btn-action-group">
+                    <button class="btn-secondary" onclick="window.print()">
+                        <span>🖨️</span> Print Report
+                    </button>
+                    <button class="btn-primary-action" id="copyChecklistBtn" onclick="copyChecklist()">
+                        <span>📋</span> Copy Questions
+                    </button>
+                </div>
+            </div>
+            
+            <div class="report-content" id="reportRenderSpace">
+                <!-- Structured parsed report lands here -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>🧠 Health & Mental Wellbeing Agent · Powered by OpenAI GPT-4o & LangGraph. For educational purposes only.</p>
+        <p style="font-size: 0.75rem; margin-top: 0.4rem;">Check out the interactive REST API at <a href="/docs" target="_blank">/docs</a></p>
+    </footer>
+
+    <script>
+        const queryInput = document.getElementById('queryInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const btnIcon = document.getElementById('btnIcon');
+        const btnText = document.getElementById('btnText');
+        const progressPanel = document.getElementById('progressPanel');
+        const consoleLogs = document.getElementById('consoleLogs');
+        const reportPanel = document.getElementById('reportPanel');
+        const reportRenderSpace = document.getElementById('reportRenderSpace');
+        const reportTitle = document.getElementById('reportTitle');
+
+        const nodes = ['intake', 'searcher', 'analyst', 'critic', 'writer'];
+
+        function applySuggestion(text) {
+            queryInput.value = text;
+            queryInput.focus();
+        }
+
+        function appendLog(message, color = '') {
+            const now = new Date();
+            const timeStr = now.toTimeString().split(' ')[0];
+            
+            const logRow = document.createElement('div');
+            logRow.className = 'log-row';
+            
+            const timeSpan = document.createElement('span');
+            timeSpan.className = 'log-time';
+            timeSpan.innerText = `[${timeStr}]`;
+            
+            const msgSpan = document.createElement('span');
+            msgSpan.className = 'log-msg';
+            msgSpan.innerText = message;
+            if (color) msgSpan.style.color = color;
+            
+            logRow.appendChild(timeSpan);
+            logRow.appendChild(msgSpan);
+            consoleLogs.appendChild(logRow);
+            consoleLogs.scrollTop = consoleLogs.scrollHeight;
+        }
+
+        function resetTracker() {
+            nodes.forEach(node => {
+                const card = document.getElementById(`card-${node}`);
+                const badge = document.getElementById(`badge-${node}`);
+                card.className = 'agent-card';
+                badge.innerText = 'Pending';
+            });
+            consoleLogs.innerHTML = '';
+            reportPanel.classList.remove('show');
+            reportRenderSpace.innerHTML = '';
+        }
+
+        function updateNodeState(node, state) {
+            const card = document.getElementById(`card-${node}`);
+            const badge = document.getElementById(`badge-${node}`);
+            if (!card || !badge) return;
+
+            if (state === 'running') {
+                card.className = 'agent-card active';
+                badge.innerText = 'Running';
+            } else if (state === 'completed') {
+                card.className = 'agent-card completed';
+                badge.innerText = 'Complete';
+            } else if (state === 'rejected') {
+                card.className = 'agent-card rejected';
+                badge.innerText = 'Critiqued';
+            }
+        }
+
+        searchBtn.addEventListener('click', async () => {
+            const query = queryInput.value.trim();
+            if (!query) return;
+
+            // UI Loading Setup
+            searchBtn.disabled = true;
+            btnText.innerText = 'Processing...';
+            btnIcon.innerText = '⚙️';
+            
+            resetTracker();
+            progressPanel.style.display = 'block';
+            
+            appendLog(`User submitted query: "${query}"`, 'var(--color-primary-light)');
+
+            try {
+                // We execute a real-time fetch reader supporting POST with custom body
+                const response = await fetch('/research/stream', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ query: query })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Server returned status ${response.status}`);
+                }
+
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder();
+                let buffer = '';
+
+                while (true) {
+                    const { value, done } = await reader.read();
+                    if (done) break;
+
+                    buffer += decoder.decode(value, { stream: true });
+                    const lines = buffer.split('\n');
+                    
+                    // Keep the last split line in the buffer
+                    buffer = lines.pop();
+
+                    for (const line of lines) {
+                        if (line.startsWith('data: ')) {
+                            const dataStr = line.slice(6);
+                            if (dataStr.trim()) {
+                                const data = JSON.parse(dataStr);
+                                handleStreamEvent(data);
+                            }
+                        }
+                    }
+                }
+            } catch (err) {
+                appendLog(`Connection Error: ${err.message}`, 'var(--color-red)');
+            } finally {
+                searchBtn.disabled = false;
+                btnText.innerText = 'Analyze';
+                btnIcon.innerText = '🧠';
+            }
+        });
+
+        function handleStreamEvent(data) {
+            const event = data.event;
+
+            if (event === 'start') {
+                appendLog(data.message, '#a78bfa');
+                updateNodeState('intake', 'running');
+            } else if (event === 'log') {
+                appendLog(data.message);
+            } else if (event === 'node_complete') {
+                const node = data.node;
+                const output = data.output;
+
+                if (node === 'intake') {
+                    updateNodeState('intake', 'completed');
+                    updateNodeState('searcher', 'running');
+                } else if (node === 'searcher') {
+                    updateNodeState('searcher', 'completed');
+                    updateNodeState('analyst', 'running');
+                } else if (node === 'analyst') {
+                    updateNodeState('analyst', 'completed');
+                    updateNodeState('critic', 'running');
+                } else if (node === 'critic') {
+                    const isSafe = output.is_safe;
+                    if (isSafe) {
+                        updateNodeState('critic', 'completed');
+                        updateNodeState('writer', 'running');
+                    } else {
+                        updateNodeState('critic', 'rejected');
+                        updateNodeState('analyst', 'running'); // Loops back to Analyst
+                    }
+                } else if (node === 'writer') {
+                    updateNodeState('writer', 'completed');
+                }
+            } else if (event === 'complete') {
+                appendLog('System completed execution successfully! Rendering report.', 'var(--color-green)');
+                renderReport(data.report);
+            } else if (event === 'error') {
+                appendLog(`Clinical Error during analysis: ${data.message}`, 'var(--color-red)');
+            }
+        }
+
+        function renderReport(report) {
+            reportTitle.innerText = `Research Report: ${report.condition}`;
+            
+            let html = '';
+
+            // 1. Red Flags Warnings (Prepend)
+            if (report.red_flags && report.red_flags.length > 0) {
+                html += `
+                <div class="safety-warning-render">
+                    <h4>⚠️ Seek Urgent Care If You Have:</h4>
+                    <ul>
+                        ${report.red_flags.map(flag => `<li>${flag}</li>`).join('')}
+                    </ul>
+                </div>`;
+            }
+
+            // Parse Markdown report content dynamically
+            const parsedMarkdown = parseMarkdownElements(report.formatted_report);
+            html += parsedMarkdown;
+
+            reportRenderSpace.innerHTML = html;
+            reportPanel.classList.add('show');
+            
+            // Scroll to the completed report automatically
+            reportPanel.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function parseMarkdownElements(markdown) {
+            if (!markdown) return '';
+
+            let lines = markdown.split('\n');
+            let parsedHtml = '';
+            let inList = false;
+            let inOrderedList = false;
+            let inBlockquote = false;
+            let inChecklist = false;
+            let inCalming = false;
+
+            // Helper: inline markdown formatting (bold, italic)
+            function inlineFormat(text) {
+                // Bold: **text**
+                text = text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+                // Italic: *text*
+                text = text.replace(/\*(.+?)\*/g, '<em>$1</em>');
+                return text;
+            }
+
+            for (let i = 0; i < lines.length; i++) {
+                let line = lines[i].trim();
+
+                // Handle Empty lines
+                if (!line) {
+                    if (inList) { parsedHtml += '</ul>'; inList = false; }
+                    if (inOrderedList) { parsedHtml += '</ol>'; inOrderedList = false; }
+                    if (inBlockquote) { parsedHtml += '</div>'; inBlockquote = false; }
+                    continue;
+                }
+
+                // Handle Horizontal Rules and close active blocks
+                if (line === '---') {
+                    if (inList) { parsedHtml += '</ul>'; inList = false; }
+                    if (inOrderedList) { parsedHtml += '</ol>'; inOrderedList = false; }
+                    if (inCalming) { parsedHtml += '</div>'; inCalming = false; }
+                    continue;
+                }
+
+                // Skip main header since we show custom title
+                if (line.startsWith('# ')) continue;
+
+                // Handle disclaimers/blockquotes
+                if (line.startsWith('>')) {
+                    if (!inBlockquote) {
+                        parsedHtml += '<div class="report-content"><blockquote>';
+                        inBlockquote = true;
+                    }
+                    parsedHtml += inlineFormat(line.slice(1).trim()) + '<br>';
+                    continue;
+                } else if (inBlockquote) {
+                    parsedHtml += '</blockquote></div>';
+                    inBlockquote = false;
+                }
+
+                // Handle Sub-headers
+                if (line.startsWith('### ')) {
+                    if (inList) { parsedHtml += '</ul>'; inList = false; }
+                    if (inOrderedList) { parsedHtml += '</ol>'; inOrderedList = false; }
+                    const headerText = line.slice(4).trim();
+                    
+                    // Style clinical treatments beautifully
+                    if (headerText.startsWith('🟢') || headerText.startsWith('🟡') || headerText.startsWith('🟠') || headerText.startsWith('🔴')) {
+                        const icon = headerText.substring(0, 2);
+                        const title = headerText.substring(2).trim();
+                        parsedHtml += `<div class="treatment-card-render"><h3>${icon} ${title}</h3>`;
+                        // Look ahead to check evidence tag
+                        if (i + 1 < lines.length && lines[i+1].trim().startsWith('*')) {
+                            const badgeText = lines[i+1].replace(/\*/g, '').trim();
+                            let badgeClass = 'badge-moderate';
+                            if (headerText.startsWith('🟢')) badgeClass = 'badge-strong';
+                            if (headerText.startsWith('🔴') || headerText.startsWith('🟠')) badgeClass = 'badge-emerging';
+                            
+                            parsedHtml += `<span class="treatment-evidence-badge ${badgeClass}">${badgeText}</span>`;
+                            i++; // skip next line containing raw evidence text
+                        }
+                    } else {
+                        parsedHtml += `<h3>${headerText}</h3>`;
+                    }
+                    continue;
+                }
+
+                if (line.startsWith('## ')) {
+                    if (inList) { parsedHtml += '</ul>'; inList = false; }
+                    if (inOrderedList) { parsedHtml += '</ol>'; inOrderedList = false; }
+                    if (inCalming) { parsedHtml += '</div>'; inCalming = false; }
+                    
+                    const titleText = line.slice(3).trim();
+                    // Close treatment card container if we hits a new major section
+                    if (parsedHtml.includes('<div class="treatment-card-render">') && !parsedHtml.endsWith('</div>')) {
+                        parsedHtml += '</div>';
+                    }
+                    
+                    // Handle dynamic calming card rendering and checklists
+                    if (titleText.toLowerCase().includes('immediate calming') && titleText.toLowerCase().includes('grounding relief')) {
+                        parsedHtml += `<div class="calming-panel-render"><h4>${titleText}</h4>`;
+                        inCalming = true;
+                    } else if (titleText.toLowerCase().includes('questions to ask your doctor')) {
+                        parsedHtml += `<h2>${titleText}</h2><div class="checklist-wrap" id="doctorQuestionsWrap">`;
+                        inChecklist = true;
+                    } else {
+                        if (inChecklist) { parsedHtml += '</div>'; inChecklist = false; }
+                        parsedHtml += `<h2>${titleText}</h2>`;
+                    }
+                    continue;
+                }
+
+                // Handle Checklist/Doctor Questions mapping
+                if (inChecklist) {
+                    // Match standard numbers: 1. 2. 3.
+                    if (/^\d+\.\s/.test(line)) {
+                        const questionText = line.replace(/^\d+\.\s/, '').trim();
+                        parsedHtml += `
+                        <label class="checklist-item">
+                            <input type="checkbox" class="doc-question-cb" value="${questionText}">
+                            <span class="checklist-text">${questionText}</span>
+                        </label>`;
+                        continue;
+                    } else if (line.startsWith('*Bring this list to your next appointment:*')) {
+                        parsedHtml += `<p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 0.75rem;"><i>${line.replace(/\*/g, '')}</i></p>`;
+                        continue;
+                    } else {
+                        parsedHtml += '</div>';
+                        inChecklist = false;
+                    }
+                }
+
+                // Handle content inside the calming panel
+                if (inCalming) {
+                    // Numbered exercise steps → ordered list
+                    if (/^\d+\.\s/.test(line)) {
+                        const stepText = line.replace(/^\d+\.\s/, '').trim();
+                        if (!inOrderedList) {
+                            parsedHtml += '<ol>';
+                            inOrderedList = true;
+                        }
+                        parsedHtml += `<li>${inlineFormat(stepText)}</li>`;
+                        continue;
+                    } else {
+                        if (inOrderedList) { parsedHtml += '</ol>'; inOrderedList = false; }
+                    }
+                    
+                    // 💚 Validation line — special warm styling
+                    if (line.startsWith('💚')) {
+                        parsedHtml += `<p style="color: #6ee7b7 !important; font-size: 1rem !important; font-weight: 400 !important;">${inlineFormat(line)}</p>`;
+                        continue;
+                    }
+                    
+                    // Crisis helpline bar
+                    if (line.toLowerCase().includes('remember:') || line.toLowerCase().includes('988')) {
+                        parsedHtml += `<div class="calming-crisis-bar">${inlineFormat(line)}</div>`;
+                        continue;
+                    }
+
+                    // Bold exercise name line
+                    if (line.startsWith('**')) {
+                        parsedHtml += `<p style="color: #34d399 !important; font-weight: 500 !important;">${inlineFormat(line)}</p>`;
+                        continue;
+                    }
+
+                    // Regular calming panel text
+                    parsedHtml += `<p>${inlineFormat(line)}</p>`;
+                    continue;
+                }
+
+                // Handle list items
+                if (line.startsWith('- ') || line.startsWith('* ')) {
+                    if (!inList) {
+                        parsedHtml += '<ul>';
+                        inList = true;
+                    }
+                    parsedHtml += `<li>${inlineFormat(line.slice(2).trim())}</li>`;
+                    continue;
+                } else if (inList) {
+                    parsedHtml += '</ul>';
+                    inList = false;
+                }
+
+                // Handle numbered items outside calming panel (general ordered lists)
+                if (/^\d+\.\s/.test(line)) {
+                    if (!inOrderedList) {
+                        parsedHtml += '<ol>';
+                        inOrderedList = true;
+                    }
+                    const itemText = line.replace(/^\d+\.\s/, '').trim();
+                    parsedHtml += `<li>${inlineFormat(itemText)}</li>`;
+                    continue;
+                } else if (inOrderedList) {
+                    parsedHtml += '</ol>';
+                    inOrderedList = false;
+                }
+
+                // Wrap treatments text details inside the card
+                if (parsedHtml.includes('<div class="treatment-card-render">') && !parsedHtml.endsWith('</div>') && line.startsWith('**Trade-offs:**')) {
+                    parsedHtml += `<p style="margin-top:0.5rem; font-size:0.9rem;">${inlineFormat(line)}</p></div>`;
+                    continue;
+                }
+
+                // Standard paragraph
+                parsedHtml += `<p>${inlineFormat(line)}</p>`;
+            }
+
+            // Close trailing lists or blockquotes
+            if (inList) parsedHtml += '</ul>';
+            if (inOrderedList) parsedHtml += '</ol>';
+            if (inBlockquote) parsedHtml += '</blockquote></div>';
+            if (inChecklist) parsedHtml += '</div>';
+            if (inCalming) parsedHtml += '</div>';
+
+            return parsedHtml;
+        }
+
+        // Checklist Actions
+        function copyChecklist() {
+            const checkboxes = document.querySelectorAll('.doc-question-cb');
+            let copyText = '📋 Questions to Ask Your Doctor:\n\n';
+            let count = 0;
+
+            checkboxes.forEach((cb, idx) => {
+                if (cb.checked) {
+                    count++;
+                    copyText += `${count}. ${cb.value}\n`;
+                }
+            });
+
+            // If none are checked, copy all questions by default
+            if (count === 0) {
+                checkboxes.forEach((cb, idx) => {
+                    copyText += `${idx + 1}. ${cb.value}\n`;
+                });
+            }
+
+            navigator.clipboard.writeText(copyText).then(() => {
+                const btn = document.getElementById('copyChecklistBtn');
+                const prevHTML = btn.innerHTML;
+                btn.innerHTML = '<span>✓</span> Copied!';
+                btn.style.background = 'var(--color-primary-light)';
+                setTimeout(() => {
+                    btn.innerHTML = prevHTML;
+                    btn.style.background = 'var(--color-green)';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>

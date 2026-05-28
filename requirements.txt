@@ -1,0 +1,13 @@
+# anthropic>=0.40.0
+openai>=1.0.0
+httpx>=0.27.0
+fastapi>=0.115.0
+uvicorn>=0.30.0
+python-dotenv>=1.0.0
+langgraph>=0.1.0
+langchain-openai>=0.1.0
+langchain-core>=0.1.0
+
+# Optional — add one of these for real web search
+# tavily-python>=0.3.0
+# brave-search>=0.1.0
